@@ -1505,3 +1505,45 @@ label textarea {
 .notice form {
   margin-top: 12px;
 }
+
+/* Administration navigation and readable configuration records. */
+.sidebar nav { min-height: 0; overflow-y: auto; flex: 1; }
+.sidebar-note { display: none; }
+.create-panel { padding: 22px; margin-bottom: 24px; }
+.create-panel > summary { cursor: pointer; font-weight: 700; }
+.config-form { max-width: 760px; padding-top: 20px; }
+.resource-cell { max-width: 280px; overflow-wrap: anywhere; vertical-align: top; }
+.resource-cell:not(:last-child) { white-space: normal; }
+.record-details { padding: 26px; margin-bottom: 24px; }
+.record-details h2 { margin: 0 0 24px; }
+.detail-grid { display: grid; gap: 18px; }
+.detail-grid > div { display: grid; grid-template-columns: minmax(120px,180px) minmax(0,1fr); gap: 20px; }
+.detail-grid dt { color: var(--muted); text-transform: capitalize; }
+.detail-grid dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.detail-grid pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.configuration-cards { display: grid; gap: 20px; padding: 24px; }
+.config-card { border: 1px solid #ddd8cf; border-radius: 12px; padding: 22px; }
+/* Category links expand inside the sidebar. */
+.nav-group > summary { list-style: none; cursor: pointer; user-select: none; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-chevron { margin-left: auto; font-size: 22px; line-height: 1; transition: transform 150ms ease; }
+.nav-group[open] > summary .nav-chevron { transform: rotate(90deg); }
+.nav-subpages { margin: 0 0 14px 24px; padding-left: 12px; border-left: 1px solid #526053; }
+.nav-subpage { display: block; padding: 9px 12px; margin: 3px 0; border-radius: 6px; color: #b4beb5; font-size: 12px; }
+.nav-subpage:hover, .nav-subpage:focus-visible { background: #303c32; color: #fff; }
+.nav-subpage[aria-current] { background: #384339; color: #f3ac78; }
+@media(max-width: 800px) {
+ .sidebar nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: start; }
+ .sidebar nav > .nav-item { grid-column: 1 / -1; }
+ .nav-group { min-width: 0; }
+ .nav-group > summary { white-space: normal; }
+ .nav-subpages { margin: 6px 0 8px 16px; padding-left: 8px; }
+ .nav-subpage { padding: 9px 6px; overflow-wrap: anywhere; }
+}
+@media(prefers-reduced-motion: reduce) { .nav-chevron { transition: none; } }
+.mix-form { max-width: 420px; margin-top: 20px; }
+@media(max-width: 760px) {
+ .detail-grid > div { grid-template-columns: 1fr; gap: 6px; }
+ .record-details { padding: 18px; }
+ .sidebar nav { flex: none; overflow: auto; }
+}
