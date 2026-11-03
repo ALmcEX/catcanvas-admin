@@ -1,45 +1,65 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { adminSections, sectionForPath } from "@/lib/admin-navigation";
 export function Nav() {
   const path = usePathname();
+  const section = sectionForPath(path);
+  const entries = [
+    { href: "/", icon: "◫", title: "Overview", active: path === "/" },
+    ...adminSections.map((item) => ({
+      href: `/sections/${item.slug}`,
+      icon: item.icon,
+      title: item.title,
+      active: section?.slug === item.slug,
+    })),
+  ];
   return (
     <nav aria-label="Admin navigation">
-      {[
-        ["/", "◫", "Overview"],
-        ["/profiles", "♧", "Profiles"],
-        ["/media", "▧", "Media library"],
-        ["/ratings", "⇅", "Votes & ratings"],
-        ["/prompt-chains", "↳", "Prompt chains"],
-        ["/prompt-chain-mix", "≋", "Chain mix"],
-        ["/generation-requests", "↗", "Generation requests"],
-        ["/llm-responses", "≡", "LLM responses"],
-        ["/terms", "Aa", "Terms"],
-        ["/generation-examples", "◇", "AI examples"],
-        ["/llm-models", "◉", "LLM models"],
-        ["/llm-providers", "⌘", "LLM providers"],
-        ["/allowed-signup-domains", "◎", "Signup domains"],
-        ["/whitelisted-emails", "✉", "Whitelisted emails"],
-      ].map(([href, icon, label]) => (
+      {entries.map(({ href, icon, title, active }) => (
         <Link
           key={href}
           href={href}
-          className={
-            path === href || (href !== "/" && path.startsWith(href + "/"))
-              ? "nav-item active"
-              : "nav-item"
-          }
+          className={active ? "nav-item active" : "nav-item"}
           aria-current={
-            path === href || (href !== "/" && path.startsWith(href + "/"))
-              ? "page"
-              : undefined
+            active ? (path === href ? "page" : "location") : undefined
           }
         >
           <span>{icon}</span>
-          {label}
+          {title}
           <span className="nav-arrow">↗</span>
         </Link>
       ))}
+    </nav>
+  );
+}
+
+export function SectionNavigation() {
+  const path = usePathname();
+  const section = sectionForPath(path);
+  if (!section || path === `/sections/${section.slug}`) return null;
+  return (
+    <nav className="section-navigation" aria-label="Section pages">
+      <Link className="section-back" href={`/sections/${section.slug}`}>
+        ← {section.title}
+      </Link>
+      <div className="section-page-links">
+        {section.pages.map((page) => (
+          <Link
+            key={page.href}
+            href={page.href}
+            aria-current={
+              path === page.href
+                ? "page"
+                : path.startsWith(`${page.href}/`)
+                  ? "location"
+                  : undefined
+            }
+          >
+            {page.title}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }

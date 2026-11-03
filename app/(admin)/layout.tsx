@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
-import { Nav } from "@/components/nav";
+import { Nav, SectionNavigation } from "@/components/nav";
 import { logout } from "@/app/login/actions";
 export const dynamic = "force-dynamic";
 export default async function AdminLayout({
@@ -55,7 +55,10 @@ export default async function AdminLayout({
             <button aria-label="Sign out">Sign out ↪</button>
           </form>
         </header>
-        <main className="content">{children}</main>
+        <main className="content">
+          <SectionNavigation />
+          {children}
+        </main>
         <footer className="footer">
           <span>CATCANVAS / A SPACE FOR CREATIVE CURIOSITY</span>
           <span>Private workspace · {user.email}</span>
