@@ -25,8 +25,13 @@ export const adminSections = [
   {
     slug: "activity",
     title: "Activity",
-    description: "Inspect generation attempts and recorded provider responses.",
+    description: "Review community statistics, generation attempts and provider responses.",
     pages: [
+      {
+        href: "/statistics",
+        title: "Statistics",
+        description: "Explore community growth, publishing and voting activity.",
+      },
       {
         href: "/generation-requests",
         title: "Generation requests",
@@ -42,8 +47,25 @@ export const adminSections = [
   {
     slug: "settings",
     title: "Settings",
-    description: "Configure model catalogs, providers and signup access.",
+    description: "Inspect workflows and configure allocation, catalogs and signup access.",
     pages: [
+      {
+        href: "/prompt-chains",
+        title: "Prompt chains",
+        description:
+          "View deployed chains, their steps and full prompt templates.",
+      },
+      {
+        href: "/prompt-chain-steps",
+        title: "Chain steps",
+        description: "Browse individual operations and their model references.",
+      },
+      {
+        href: "/prompt-chain-mix",
+        title: "Chain mix",
+        description: "Control chain availability and allocation.",
+      },
+
       {
         href: "/terms",
         title: "Terms",

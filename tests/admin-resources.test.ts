@@ -37,7 +37,7 @@ describe("configuration boundaries", () => {
         is_superadmin: true,
       }),
     ).toThrow();
-    expect(resources["prompt-chain-mix"]).toBeUndefined();
+    expect(resources["prompt-chain-mix"].editable).toBe(false);
   });
   it("requires bounded text and valid foreign keys", () => {
     expect(() =>
