@@ -40,30 +40,6 @@ const model: Field = {
   reference: "llm-models",
 };
 export const resources: Record<string, Resource> = {
-  "prompt-chains": {
-    title: "Prompt chains",
-    description:
-      "Deployed generation workflows. Each current chain makes one provider call; definitions are maintained with application code.",
-    editable: false,
-    columns: ["name", "code", "purpose", "implementation_version"],
-    fields: [],
-  },
-  "prompt-chain-steps": {
-    title: "Prompt chain steps",
-    description:
-      "The operations and model references used by each deployed chain.",
-    editable: false,
-    columns: ["operation", "sequence", "chain_id", "model_id"],
-    fields: [],
-  },
-  "prompt-chain-mix": {
-    title: "Prompt chain mix",
-    description:
-      "Control availability and allocation. Each purpose currently has one deployed variant: enabled weights must total 100%. Disabling the variant pauses that generation path.",
-    editable: false,
-    columns: ["chain_id", "enabled", "weight", "version"],
-    fields: [],
-  },
   terms: {
     title: "Terms",
     description:
@@ -277,9 +253,7 @@ export function relationHref(
   )
     return null;
   const targets: Record<string, string> = {
-    chain_id: "prompt-chains",
     request_id: "generation-requests",
-    step_id: "prompt-chain-steps",
     model_id: "llm-models",
     provider_id: "llm-providers",
   };

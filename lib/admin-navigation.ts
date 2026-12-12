@@ -2,7 +2,6 @@ export const adminSections = [
   {
     slug: "community",
     title: "Community",
-    icon: "♧",
     description: "Manage the people and content in CatCanvas.",
     pages: [
       {
@@ -24,44 +23,8 @@ export const adminSections = [
     ],
   },
   {
-    slug: "prompt-studio",
-    title: "Prompt Studio",
-    icon: "↳",
-    description:
-      "Explore deployed workflows, prompt templates and reference examples.",
-    pages: [
-      {
-        href: "/prompt-chains",
-        title: "Prompt chains",
-        description:
-          "View deployed chains, their steps and full prompt templates.",
-      },
-      {
-        href: "/prompt-chain-steps",
-        title: "Chain steps",
-        description: "Browse individual operations and their model references.",
-      },
-      {
-        href: "/prompt-chain-mix",
-        title: "Chain mix",
-        description: "Control chain availability and allocation.",
-      },
-      {
-        href: "/terms",
-        title: "Terms",
-        description: "Maintain glossary definitions and examples.",
-      },
-      {
-        href: "/generation-examples",
-        title: "AI examples",
-        description: "Manage curated input and output reference examples.",
-      },
-    ],
-  },
-  {
     slug: "activity",
     title: "Activity",
-    icon: "↗",
     description: "Inspect generation attempts and recorded provider responses.",
     pages: [
       {
@@ -79,9 +42,18 @@ export const adminSections = [
   {
     slug: "settings",
     title: "Settings",
-    icon: "⌘",
     description: "Configure model catalogs, providers and signup access.",
     pages: [
+      {
+        href: "/terms",
+        title: "Terms",
+        description: "Maintain glossary definitions and examples.",
+      },
+      {
+        href: "/generation-examples",
+        title: "AI examples",
+        description: "Manage curated input and output reference examples.",
+      },
       {
         href: "/llm-models",
         title: "LLM models",
